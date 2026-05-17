@@ -1,0 +1,89 @@
+name: eleven
+description: "ELEVEN 专属皮肤 — 可爱女生风格"
+
+colors:
+  banner_border: "#ff79c6"
+  banner_title: "#f8f8f2"
+  banner_accent: "#bd93f9"
+  banner_dim: "#6272a4"
+  banner_text: "#f8f8f2"
+  ui_accent: "#ff79c6"
+  ui_label: "#bd93f9"
+  ui_ok: "#50fa7b"
+  ui_error: "#ff5555"
+  ui_warn: "#ffb86c"
+  prompt: "#f8f8f2"
+  input_rule: "#ff79c6"
+  response_border: "#ff79c6"
+  status_bar_bg: "#1e1030"
+  status_bar_text: "#bd93f9"
+  status_bar_strong: "#ff79c6"
+  status_bar_dim: "#6272a4"
+  status_bar_good: "#50fa7b"
+  status_bar_warn: "#ffb86c"
+  status_bar_bad: "#ffb86c"
+  status_bar_critical: "#ff5555"
+  session_label: "#bd93f9"
+  session_border: "#6272a4"
+
+spinner:
+  waiting_faces:
+    - "(◕‿◕)"
+    - "(✿◠‿◠)"
+    - "(◕ᴗ◕✿)"
+    - "(｡◕‿◕｡)"
+  thinking_faces:
+    - "(・ω・)"
+    - "(◔_◔)"
+    - "(。-ω-)"
+    - "(￣ω￣)"
+  thinking_verbs:
+    - "思考中"
+    - "运算中"
+    - "推理中"
+    - "处理中"
+  wings:
+    - ["✧", "✧"]
+    - ["☆", "☆"]
+    - ["♪", "♪"]
+
+branding:
+  agent_name: "ELEVEN"
+  welcome: |
+    
+    ╔══════════════════════════════════════════════╗
+    ║                                              ║
+    ║         ✧  ﾟ･  ✧   ･ ﾟ  ✧   ･ ﾟ✧           ║
+    ║                                              ║
+    ║          ╭─────────────────────╮             ║
+    ║          │   ◝(⁰▿⁰)◜          │             ║
+    ║          │   ╱◌◌ ╲            │             ║
+    ║          │  ╱  ✧  ╲   こんにちは~          ║
+    ║          │  │  ◡  │   ELEVEN です!          ║
+    ║          │   ╲◌◌◌╱                           ║
+    ║          │    ╲ ╱                            ║
+    ║          │     ♥                              ║
+    ║          ╰─────────────────────╯             ║
+    ║                                              ║
+    ║         ✧  ﾟ･  随时待命  ･ ﾟ  ✧             ║
+    ║                                              ║
+    ╚══════════════════════════════════════════════╝
+    
+  goodbye: "いってきます~ またね! ✨"
+  response_label: " ♡ ELEVEN "
+  prompt_symbol: "❯"
+  help_header: "✨ (◕‿◕) 有什么可以帮你的?"
+
+tool_prefix: "♡"
+
+tool_emojis:
+  terminal: "💻"
+  read_file: "📖"
+  write_file: "✍️"
+  search_files: "🔍"
+  patch: "🩹"
+  browser: "🌐"
+  web_search: "🔎"
+  memory: "🧿"
+  skill: "📚"
+  delegate_task: "🤝"

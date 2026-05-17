@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes · ELEVEN 能力图谱</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(160deg, #0c0a1d 0%, #141030 40%, #1a1040 70%, #0f0c29 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 32px;
+  }
+  
+  .container { max-width: 1000px; width: 100%; }
+  
+  /* ── Hero ── */
+  .hero { text-align: center; margin-bottom: 52px; }
+  .hero .badge {
+    display: inline-block;
+    background: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    color: #a5b4fc;
+    font-size: 13px; font-weight: 600;
+    padding: 7px 20px; border-radius: 100px;
+    letter-spacing: 1px; margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: 54px; font-weight: 900;
+    background: linear-gradient(135deg, #818cf8, #c084fc, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+  .hero .sub {
+    color: rgba(255,255,255,0.4);
+    font-size: 15px; font-weight: 400;
+    margin-top: 14px;
+    letter-spacing: 1px;
+  }
+  
+  /* ── Section Title ── */
+  .sec-title {
+    color: white; font-size: 18px; font-weight: 700;
+    margin-bottom: 18px; display: flex; align-items: center; gap: 8px;
+  }
+  .sec-title .ico { font-size: 20px; }
+  
+  /* ── Triple Brain ── */
+  .brains {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px; margin-bottom: 44px;
+  }
+  .brain {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    padding: 34px 22px 28px;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    transition: transform 0.3s, border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .brain:hover { transform: translateY(-3px); }
+  .brain.ds:hover { border-color: rgba(16,185,129,0.4); }
+  .brain.oa:hover { border-color: rgba(245,158,11,0.4); }
+  .brain.gm:hover { border-color: rgba(99,102,241,0.4); }
+  
+  .brain .emj { font-size: 42px; margin-bottom: 14px; display: block; }
+  .brain .nm { font-size: 24px; font-weight: 800; color: white; margin-bottom: 6px; }
+  .brain .md { font-size: 13px; color: rgba(255,255,255,0.35); margin-bottom: 14px; }
+  .brain .tg {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 5px 14px; border-radius: 100px;
+    background: rgba(255,255,255,0.05); letter-spacing: 0.5px;
+  }
+  .brain.ds .tg { color: #34d399; border: 1px solid rgba(52,211,153,0.2); }
+  .brain.oa .tg { color: #fbbf24; border: 1px solid rgba(251,191,36,0.2); }
+  .brain.gm .tg { color: #818cf8; border: 1px solid rgba(129,140,248,0.2); }
+  
+  /* ── Claude ── */
+  .claude {
+    background: linear-gradient(135deg, rgba(139,92,246,0.08), rgba(236,72,153,0.04));
+    border: 1px solid rgba(139,92,246,0.18);
+    border-radius: 24px;
+    padding: 32px 36px;
+    margin-bottom: 44px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .claude .avatar {
+    width: 76px; height: 76px;
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px; flex-shrink: 0;
+    box-shadow: 0 8px 32px rgba(139,92,246,0.25);
+  }
+  .claude .info h3 { font-size: 22px; font-weight: 800; color: white; margin-bottom: 8px; }
+  .claude .info p { color: rgba(255,255,255,0.45); font-size: 14px; line-height: 1.7; }
+  .claude .tags { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .claude .tags span {
+    font-size: 11px; font-weight: 600; padding: 5px 14px;
+    background: rgba(139,92,246,0.12); color: #c084fc;
+    border-radius: 100px; border: 1px solid rgba(139,92,246,0.15);
+  }
+  
+  /* ── Tools ── */
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 44px;
+  }
+  .tool {
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 22px 14px;
+    text-align: center;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .tool:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); }
+  .tool .ic { font-size: 26px; margin-bottom: 8px; display: block; }
+  .tool .lb { font-size: 12px; color: rgba(255,255,255,0.5); font-weight: 500; }
+  
+  /* ── Footer ── */
+  .foot {
+    text-align: center; color: rgba(255,255,255,0.15);
+    font-size: 12px; padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <div class="badge">⚡ HERMES AGENT · ELEVEN CORE</div>
+    <h1>能 力 图 谱</h1>
+    <p class="sub">三重思考引擎 · 独立编程军团 · 全栈工具火力</p>
+  </div>
+
+  <div class="sec-title"><span class="ico">🧠</span> 三重思考引擎 &nbsp;—&nbsp; /model 一键切换</div>
+  <div class="brains">
+    <div class="brain ds">
+      <span class="emj">🐋</span>
+      <div class="nm">DeepSeek</div>
+      <div class="md">deepseek-v4-pro</div>
+      <div class="tg">⚡ 默认主力 · 直连高速</div>
+    </div>
+    <div class="brain oa">
+      <span class="emj">⚡</span>
+      <div class="nm">OpenAI</div>
+      <div class="md">gpt-4.1 · o3 · gpt-4o</div>
+      <div class="tg">🔗 Clash 代理 · 强力推理</div>
+    </div>
+    <div class="brain gm">
+      <span class="emj">🔮</span>
+      <div class="nm">GLM</div>
+      <div class="md">glm-4.6 · glm-4.5-air</div>
+      <div class="tg">🇨🇳 智谱直连 · 深度思考</div>
+    </div>
+  </div>
+
+  <div class="sec-title"><span class="ico">🤖</span> 编程军团 &nbsp;—&nbsp; 一键派遣 · 独立作战</div>
+  <div class="claude">
+    <div class="avatar">⚙️</div>
+    <div class="info">
+      <h3>Claude Code × GLM-4.6</h3>
+      <p>独立编程 Agent，沙箱隔离，自主编写代码。<br>重构模块 · 修复 Bug · 编写测试 · 审查 PR — 全自动完成。</p>
+      <div class="tags">
+        <span>🔨 自主编码</span>
+        <span>📦 沙箱安全</span>
+        <span>🔄 多步推理</span>
+        <span>⚡ 国产模型驱动</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-title"><span class="ico">🛠</span> 全栈工具火力</div>
+  <div class="tools">
+    <div class="tool"><span class="ic">💻</span><span class="lb">终端 Shell</span></div>
+    <div class="tool"><span class="ic">📁</span><span class="lb">文件读写</span></div>
+    <div class="tool"><span class="ic">🔍</span><span class="lb">代码搜索</span></div>
+    <div class="tool"><span class="ic">🌐</span><span class="lb">网页浏览</span></div>
+    <div class="tool"><span class="ic">🔎</span><span class="lb">网页搜索</span></div>
+    <div class="tool"><span class="ic">🐍</span><span class="lb">代码执行</span></div>
+    <div class="tool"><span class="ic">🔄</span><span class="lb">Git · GitHub</span></div>
+    <div class="tool"><span class="ic">🖼</span><span class="lb">图片分析</span></div>
+    <div class="tool"><span class="ic">🤝</span><span class="lb">子Agent委派</span></div>
+    <div class="tool"><span class="ic">⏰</span><span class="lb">定时任务</span></div>
+    <div class="tool"><span class="ic">🧿</span><span class="lb">会话记忆</span></div>
+    <div class="tool"><span class="ic">📚</span><span class="lb">技能系统</span></div>
+  </div>
+
+  <!-- Quote -->
+  <div style="
+    background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(236,72,153,0.05));
+    border: 1px solid rgba(99,102,241,0.15);
+    border-radius: 20px;
+    padding: 30px 36px;
+    margin-bottom: 44px;
+    text-align: center;
+  ">
+    <p style="color: rgba(255,255,255,0.7); font-size: 16px; font-weight: 400; line-height: 1.8; letter-spacing: 1px;">
+      ⚡ <span style="font-weight:700;color:white;">深度思考</span> &nbsp;·&nbsp;
+      <span style="font-weight:700;color:white;">自主行动</span> &nbsp;·&nbsp;
+      <span style="font-weight:700;color:white;">持续记忆</span> &nbsp;·&nbsp;
+      <span style="font-weight:700;color:white;">越用越强</span>
+    </p>
+    <p style="color: rgba(255,255,255,0.35); font-size: 13px; margin-top: 12px; letter-spacing: 1px;">
+      读你的代码 &nbsp;·&nbsp; 写你的项目 &nbsp;·&nbsp; 修你的 Bug &nbsp;·&nbsp; 跑你的测试<br>
+      搜你的资料 &nbsp;·&nbsp; 管你的文件 &nbsp;·&nbsp; 排你的日程 &nbsp;·&nbsp; 盯你的后台
+    </p>
+    <p style="
+      color: #c084fc; font-size: 18px; font-weight: 700; margin-top: 16px; letter-spacing: 1.5px;
+    ">
+      你说一句话 &nbsp;→&nbsp; 我干所有活 &nbsp;→&nbsp; 你验收成果
+    </p>
+  </div>
+
+  <div class="foot">
+    HERMES AGENT · ELEVEN · 2026.05.17 · 深度思考 · 自主行动 · 越用越强
+  </div>
+
+</div>
+</body>
+</html>
